@@ -1,4 +1,16 @@
 ## Proceso E2E
+El proceso central seleccionado para este proyecto es el "Ciclo Integral de Reserva, Uso y Adecuación del Vehículo".
+
+Este proceso abarca toda la interacción operativa del servicio: desde el momento en que un empleado identifica una necesidad de transporte , hasta que el vehículo vuelve a estar disponible tras su uso, habiendo pasado por una fase de adecuación técnica y de limpieza.
+
+La elección de este proceso como núcleo del sistema de información se basa en:
+
+•	**Impacto en los KPIs**: Es el único proceso que afecta simultáneamente a la satisfacción del usuario (rapidez de reserva) y a la eficiencia operativa.
+
+•	**Generación de Valor**: Representa el núcleo de la promesa de valor: movilidad siempre disponible y sin carga operativa para la empresa.
+
+•	**Complejidad Técnica**: Requiere integrar operaciones CRUD de usuarios, vehículos y transacciones de reserva en tiempo real.
+
 ### Procesos de negocio
 Los procesos los vamos a dividir en 3 niveles:
 
