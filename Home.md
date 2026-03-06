@@ -2,7 +2,7 @@
 
 <img width="181" height="159" alt="image" src="https://github.com/user-attachments/assets/9ae32736-e084-4f83-842d-b28354ba32f3" />
 
-## Descripción del proyecto
+## Contexto de negocio
 La organización opera como un proveedor integral de soluciones de movilidad corporativa sostenible. Su actividad principal (el Core Business) no es la venta de vehículos, sino la provisión de acceso bajo demanda a una flota compartida de vehículos eléctricos (VE).
 
 
