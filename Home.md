@@ -67,3 +67,10 @@ Para el correcto funcionamiento del ecosistema de carsharing corporativo, se ide
 
 •	**Administrador del Sistema (TI)**: Responsable de la estabilidad de la plataforma digital y de la comunicación con el hardware de los vehículos.
 
+## Objetivo de negocio
+
+**1. Optimizar la rotación de la flota**: Reducir el tiempo de inactividad (limpieza, revisión y carga) entre reservas a un máximo de 2 horas.
+
+**2. Reducir costes corporativos (Nivel B2B)**: Lograr que las empresas cliente ahorren entre un 15% y un 20% en sus gastos anuales de movilidad frente al modelo tradicional.
+
+**3. Maximizar la satisfacción del usuario (Nivel B2C)**: Alcanzar una tasa de satisfacción superior al 95% entre los empleados gracias a una reserva sin fricciones y vehículos siempre a punto.
