@@ -1,4 +1,7 @@
 ¡Bienvenidos al wiki de nuestro grupo: dgsi-lab-G-2--2526! En este espacio documentaremos todo el progreso de nuestro caso de estudio para el laboratorio.
+
+<img width="181" height="159" alt="image" src="https://github.com/user-attachments/assets/9ae32736-e084-4f83-842d-b28354ba32f3" />
+
 ## Descripción del proyecto
 La organización opera como un proveedor integral de soluciones de movilidad corporativa sostenible. Su actividad principal (el Core Business) no es la venta de vehículos, sino la provisión de acceso bajo demanda a una flota compartida de vehículos eléctricos (VE).
 
