@@ -13,3 +13,23 @@ El soporte tecnológico se divide en las siguientes capas:
 
 
 ## Suposiciones y Restricciones
+
+### Suposiciones y Restricciones del Proyecto
+
+Para la viabilidad y correcta ejecución del modelo de negocio de **B2B-Mobility**, se establecen las siguientes suposiciones y restricciones operativas y tecnológicas:
+
+#### **Suposiciones (Assumptions)**
+Son las condiciones que consideramos como verdaderas para que el modelo de negocio y el sistema funcionen correctamente:
+
+* **Conectividad y Hardware de Usuario:** Se asume que todos los empleados (usuarios finales) disponen de un *smartphone* con conexión a internet estable y tecnología compatible (Bluetooth/NFC) para poder interactuar con la App Móvil y realizar la apertura y cierre sin llave de los vehículos.
+* **Disponibilidad de Infraestructura de Carga:** Asumimos que existe una red de infraestructura de recarga eléctrica suficiente (ya sea propia en los parques empresariales de los clientes o mediante alianzas estratégicas con terceros) para garantizar la operatividad de la flota 100% eléctrica.
+* **Conectividad IoT de la Flota:** Se da por hecho que los vehículos cuentan con cobertura de red ininterrumpida para poder transmitir la telemetría en tiempo real (GPS, nivel de batería, estado de las puertas) a la capa de lógica de negocio del servidor.
+* **Cumplimiento Legal Previo:** Se supone que el sistema de validación de usuarios aprueba de forma efectiva que todos los empleados registrados poseen un permiso de conducir vigente antes de poder reservar un vehículo.
+
+#### **Restricciones (Constraints)**
+Son las limitaciones técnicas, de negocio o de entorno que condicionan el alcance del servicio:
+
+* **Límite Operativo de Tiempo:** Existe una restricción de tiempo crítica en la cadena de valor: el personal de operaciones (Gestor de Flota) tiene un límite estricto de **2 horas** para realizar el mantenimiento, limpieza y recarga entre una devolución y la siguiente reserva.
+* **Público Objetivo Cerrado:** El servicio está estrictamente restringido al entorno corporativo (B2B2C). Bajo ninguna circunstancia el usuario final puede ser un particular ajeno a las empresas clientes con contrato vigente.
+* **Dependencia de Hardware Externo:** El Sistema de Información Automatizado (SIA) está fuertemente acoplado al correcto funcionamiento del hardware IoT de los vehículos. Un fallo en los sensores físicos del coche impedirá que el proceso E2E de "Reserva y Uso" se complete.
+* **Restricción de Arquitectura (Académica):** De acuerdo con los requisitos del proyecto, el sistema de información debe desarrollarse obligatoriamente bajo una arquitectura web cliente/servidor, con persistencia en base de datos, descartando arquitecturas locales aisladas.
