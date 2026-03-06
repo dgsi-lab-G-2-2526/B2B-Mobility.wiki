@@ -10,6 +10,15 @@ La organización opera como un proveedor integral de soluciones de movilidad cor
 * 	**Eficiencia Operativa**: Externalización total de la gestión de la flota, incluyendo mantenimiento preventivo y correctivo, limpieza, seguro y recarga energética.
 * 	**Sostenibilidad y Cumplimiento ESG**: Reducción de la huella de carbono de las empresas cliente, facilitando el cumplimiento de los criterios Ambientales, Sociales y de Gobernanza (ESG).
 
+El modelo de negocio opera bajo un esquema B2B2C (Business-to-Business-to-Consumer), lo que implica que existen dos niveles diferenciados de clientes/usuarios:
+
+•	**El Cliente Directo (B2B)**: Organizaciones, empresas de tamaño medio y grande, o parques empresariales. Estas entidades requieren facilitar la movilidad de su plantilla para reuniones comerciales, visitas técnicas o desplazamientos interurbanos, pero desean mitigar los costes y la carga administrativa de poseer vehículos en propiedad o mediante leasing tradicional.
+
+**•	El Usuario Final (B2C interno)**: El empleado de la empresa cliente. Este es el operador directo del vehículo. Sus necesidades radican en la disponibilidad inmediata del recurso, la usabilidad intuitiva de la plataforma tecnológica (app/web) para la reserva, y la garantía de que el vehículo se encuentra en condiciones óptimas de limpieza y autonomía.
+
+La organización actúa como un puente entre la infraestructura física (vehículos y estaciones de carga) y la gestión digital del tiempo y el espacio. Para garantizar el éxito del modelo, la empresa debe mantener una trazabilidad absoluta de los activos y sincronizar esta información en tiempo real con el sistema de reservas y facturación.
+
+
 ## Alcance del proyecto
 •	**Inicio**: El empleado accede a la aplicación web/móvil y solicita un vehículo disponible en un punto geográfico específico.
 
