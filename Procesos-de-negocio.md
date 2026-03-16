@@ -32,3 +32,9 @@ Los procesos los vamos a dividir en 3 niveles:
 
 9.	**Mantenimiento y Adecuación del Vehículo**: Tareas de limpieza, recarga y revisión mecánica para garantizar la operatividad.
 10.	**Atención al Cliente y Soporte Técnico**: Resolución de incidencias durante el uso del vehículo o fallos en la plataforma tecnológica.
+
+## Proceso actual (As-Is)
+
+## Proceso futuro (To-Be)
+
+## Métricas y KPIs
