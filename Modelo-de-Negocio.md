@@ -33,3 +33,7 @@ Son las limitaciones técnicas, de negocio o de entorno que condicionan el alcan
 * **Público Objetivo Cerrado:** El servicio está estrictamente restringido al entorno corporativo (B2B2C). Bajo ninguna circunstancia el usuario final puede ser un particular ajeno a las empresas clientes con contrato vigente.
 * **Dependencia de Hardware Externo:** El Sistema de Información Automatizado (SIA) está fuertemente acoplado al correcto funcionamiento del hardware IoT de los vehículos. Un fallo en los sensores físicos del coche impedirá que el proceso E2E de "Reserva y Uso" se complete.
 * **Restricción de Arquitectura (Académica):** De acuerdo con los requisitos del proyecto, el sistema de información debe desarrollarse obligatoriamente bajo una arquitectura web cliente/servidor, con persistencia en base de datos, descartando arquitecturas locales aisladas.
+
+## Presiones y respuestas estratégicas
+
+## Blueprint SIA (To-Be)
