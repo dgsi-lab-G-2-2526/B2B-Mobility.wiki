@@ -36,4 +36,13 @@ Son las limitaciones técnicas, de negocio o de entorno que condicionan el alcan
 
 ## Presiones y respuestas estratégicas
 
+Para asegurar la competitividad del modelo de movilidad corporativa B2B, la organización debe hacer frente a tres presiones fundamentales del mercado actual:
+* **Presión Regulatoria y de Sostenibilidad (ESG):** Existe una creciente presión normativa que obliga a las corporaciones a medir, reportar y reducir activamente su huella de carbono. Las empresas cliente necesitan proveedores que les faciliten el cumplimiento de estos criterios ambientales, sociales y de gobernanza.
+* **Expectativas de Cliente (Disponibilidad y Fricción Cero):** Los usuarios finales (empleados) demandan inmediatez y disponibilidad constante. Tienen la expectativa de gestionar cualquier servicio 24/7 de forma autónoma, requiriendo poder reservar y acceder a los vehículos sin burocracia, esperas, ni llaves físicas.
+*** Presión de Costes Operativos e Inflación:** En un entorno macroeconómico exigente, las empresas cliente buscan transformar sus costes fijos de adquisición y mantenimiento de flotas privadas (CapEx) en modelos más flexibles. Se priorizan soluciones basadas en el uso real (OpEx) para proteger la rentabilidad de las corporaciones.
+
+Frente a las presiones identificadas, la organización plantea las siguientes iniciativas estratégicas para consolidar su ventaja competitiva:
+* **Automatización Operativa y Reducción del "Lead Time":** Para satisfacer la demanda de disponibilidad y optimizar los costes, la empresa apuesta por automatizar la telemetría y el flujo de adecuación de la flota. Esta respuesta busca reducir drásticamente el tiempo de inactividad de un vehículo a un máximo de 2 horas entre servicios.
+* **Refuerzo de Trazabilidad y Compliance:** Para dar respuesta a la presión regulatoria, la organización integra un sistema de medición y reporte automático de los trayectos eléctricos. Esto garantiza a la empresa cliente (B2B) la recepción de informes de impacto ESG de manera transparente
+
 ## Blueprint SIA (To-Be)
