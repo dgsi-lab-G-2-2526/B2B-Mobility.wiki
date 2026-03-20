@@ -46,3 +46,37 @@ Frente a las presiones identificadas, la organización plantea las siguientes in
 * **Refuerzo de Trazabilidad y Compliance:** Para dar respuesta a la presión regulatoria, la organización integra un sistema de medición y reporte automático de los trayectos eléctricos. Esto garantiza a la empresa cliente (B2B) la recepción de informes de impacto ESG de manera transparente
 
 ## Blueprint SIA (To-Be)
+
+
+Para soportar el modelo operativo To-Be, el sistema requiere un modelo de datos robusto. Las entidades principales y su flujo son:
+
+* **Empresa:** Almacena los datos fiscales y contratos del cliente directo. Tiene una relación de 1 a N con *Usuario*.
+* **Usuario:** Contiene credenciales y permisos. Tiene una relación de 1 a N con *Reserva*.
+* **Vehículo:** Registra la matrícula, estado (Disponible, En Uso, En Mantenimiento) y nivel de batería. Tiene una relación de 1 a N con *Reserva* y *Telemetría*.
+* **Reserva:** Entidad transaccional que une un *Usuario* con un *Vehículo* en un rango de tiempo.
+* **Telemetría:** Almacena los registros de consumo (kWh) y geolocalización vinculados a una *Reserva*.
+
+**Vista del modelo:** 
+
+<img width="886" height="816" alt="image" src="https://github.com/user-attachments/assets/e74a4aeb-00fa-4aa6-95f3-4ad8501d6834" />
+
+
+#### System of Record y Sincronización:
+
+* **System of Record (SoR):** La Base de Datos Relacional del servidor central actúa como la única fuente de la verdad (SoR) para el estado del inventario de vehículos y las reservas activas.
+* **Sincronización en Tiempo Real:** Los eventos críticos (ej. desbloqueo por smartphone, fin de viaje) disparan actualizaciones inmediatas en la base de datos a través de la API para evitar conflictos de doble reserva.
+* **Sincronización Asíncrona (Batch):** Los datos masivos de telemetría IoT se acumulan en caché y se sincronizan periódicamente con el módulo de facturación para no saturar el sistema central durante los picos de uso.
+
+La arquitectura tecnológica se despliega a través de múltiples canales conectados por una capa central de lógica de negocio:
+
+#### Canales de Interacción:
+* **App Móvil (B2C):** Interfaz para que el empleado reserve y ejecute la apertura vía Bluetooth/NFC.
+* **PDA / Interfaz Gestor de Flota:** Canal operativo para recibir alertas de mantenimiento y liberar vehículos.
+* **Portal Web (B2B):** Panel de control para que los responsables de movilidad de la empresa cliente descarguen informes ESG.
+
+#### APIs Core:
+* El sistema expone una **API REST principal** que orquesta las peticiones de los canales. Además, consume una **API de hardware (IoT)** proporcionada por los fabricantes de los vehículos para ejecutar comandos remotos (abrir/cerrar) y extraer el estado de la batería.
+
+#### Integraciones con Sistemas Corporativos:
+* **Integración con ERP:** El SIA envía mensualmente los datos agregados de telemetría y tiempos de uso al ERP corporativo. Esto permite automatizar la facturación (OpEx) y generar los informes oficiales de ahorro de huella de carbono para el cumplimiento ESG.
+* **Integración con CRM:** Se sincroniza con el módulo de atención al cliente para gestionar incidencias. Además, automatiza el envío de encuestas de satisfacción tras el fin del viaje para alimentar el "KPI 3 de Fricción en el Acceso".
