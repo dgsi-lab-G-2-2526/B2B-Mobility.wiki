@@ -176,3 +176,20 @@ Para ejercer un control operativo sobre la promesa de valor (vehículos listos e
 * **Responsable (Matriz RACI operativa):** * **Responsible (R):** Operario de Flota (encargado de ejecutar la limpieza/carga).
   * **Accountable (A):** Gestor de Operaciones (quien responde por la métrica ante el negocio).
 * **Acción Esperada:** Tras saltar la alerta, el sistema reasigna automáticamente la tarea al operario más cercano o envía una notificación push al Gestor de Operaciones para que intervenga manualmente y evite que el vehículo quede inmovilizado.
+
+## Impacto esperado y Trade-offs
+
+* **Mecanismos de Mejora sobre los KPIs (Target)**
+La implementación del flujo demostrado en este MVP impactará positivamente en los siguientes indicadores:
+
+* **KPI 1: Reducción del Turnaround Time** (Objetivo: < 2 horas).
+  * **Mecanismo:** Eliminación del "tiempo en blanco" de comunicación. Actualmente (As-Is), el operador depende de revisiones manuales o llamadas. Con el MVP, el evento de finalización del usuario en su App entra directamente en la cola de trabajo (To-Be) del personal de limpieza/carga en tiempo real, reduciendo drásticamente el tiempo de respuesta.
+
+* **KPI 2: Trazabilidad de Trayectos para ESG** (Objetivo: 100% de los viajes registrados).
+  * **Mecanismo:** La captura automatizada de los kilómetros recorridos en la pantalla de "Cierre del caso" del MVP garantiza que no haya pérdida de información. Estos datos alimentan automáticamente el repositorio para la facturación (OpEx) y la generación de reportes de sostenibilidad (Compliance) de la empresa B2B.
+
+* **Identificación de Trade-offs y Mitigación**
+Cualquier automatización conlleva un coste de oportunidad o un riesgo asociado.
+
+* **Trade-off introducido:** Alta dependencia de la conectividad (IoT). Al digitalizar el proceso E2E y eliminar las llaves físicas y el papel, introducimos el riesgo de que la pérdida de cobertura móvil (por ejemplo, en un aparcamiento subterráneo corporativo) impida que se disparen los eventos `EV_VIAJE_FIN` o la apertura del vehículo, paralizando el proceso y arruinando la experiencia "cero fricciones".
+* **Mecanismo de Control:** Como medida de mitigación, la especificación operable debe contemplar un sistema de fallback mediante conectividad Bluetooth Low Energy (BLE) entre el smartphone del empleado y el vehículo, permitiendo registrar los eventos en caché local y sincronizarlos cuando el dispositivo recupere la conexión a internet.
