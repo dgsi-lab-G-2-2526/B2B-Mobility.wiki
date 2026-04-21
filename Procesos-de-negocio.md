@@ -72,6 +72,55 @@ Integración de hardware IoT en la flota para permitir la apertura telemática s
 
 <img width="886" height="399" alt="image" src="https://github.com/user-attachments/assets/1db9c09c-71cc-4414-8b8c-c2c2c365f4df" />
 
+## Reglas del Negocio y Ciclo de Vida del Proceso
+
+#### A. Estados principales del proceso
+El sistema opera sobre la entidad principal Vehículo, la cual transita por los siguientes estados excluyentes:
+
+* **Disponible:** El vehículo está aparcado en una zona habilitada, con un nivel de batería óptimo, limpio, y visible en el catálogo de la App para ser reservado por cualquier empleado B2B.
+* **Reservado:** Un usuario ha confirmado la reserva del vehículo, pero aún no ha iniciado el viaje. El coche desaparece del catálogo público y queda bloqueado a la espera de la apertura telemática.
+* **En_Uso:** El usuario ha desbloqueado el coche (vía NFC/Bluetooth). Durante este estado, el sistema de telemetría del vehículo transmite de manera continua la geolocalización, el tiempo transcurrido y la batería restante.
+* **Pendiente_Adecuacion:** El usuario ha finalizado el viaje y cerrado el vehículo. El sistema bloquea el coche y lo añade automáticamente a la cola de trabajo del equipo de Operaciones.
+* **En_Adecuacion:** Un operario de flota ha aceptado la orden de trabajo y se encuentra físicamente en el vehículo realizando labores de limpieza y/o recarga eléctrica.
+* **Fuera_De_Servicio (Estado de Excepción):** El vehículo requiere mantenimiento correctivo (avería mecánica, accidente o fallo telemático grave) y no puede retornar al ciclo de reserva habitual.
+
+---
+
+#### B. Matriz de Transiciones
+Las transiciones entre los estados definidos se ejecutan únicamente cuando el sistema registra eventos específicos:
+
+* **T1 (Disponible → Reservado):** **Trigger:** El empleado pulsa "Buscar vehículos" y confirma un coche. 
+  **Acción del sistema:** Emisión del evento EV_RES_CREADA y asignación de un ID temporal de sesión al usuario.
+* **T2 (Reservado → En_Uso):** **Trigger:** El usuario se acerca al vehículo y pulsa "Desbloquear Vehículo" en la App. 
+  **Acción del sistema:** Apertura de puertas, activación del motor y emisión del evento EV_VIAJE_INICIO.
+* **T3 (En_Uso → Pendiente_Adecuacion):** **Trigger:** El usuario estaciona, sale del vehículo y pulsa "Finalizar Reserva y Bloquear". 
+  **Acción del sistema:** Cierre de seguros, cálculo del ahorro de CO2 para el KPI ESG y emisión del evento EV_VIAJE_FIN.
+* **T4 (Pendiente_Adecuacion → En_Adecuacion):** **Trigger:** El gestor de flota asume la tarea en su PDA. 
+  **Acción del sistema:** Emisión de EV_ADECUACION_INICIO y cálculo de inicio para la alerta BAM de 90/120 minutos.
+* **T5 (En_Adecuacion → Disponible):** **Trigger:** El operario verifica visualmente el coche y pulsa "Marcar como Apto". 
+  **Acción del sistema:** Emisión de EV_ADECUACION_FIN, cerrando el SLA de adecuación en menos de 2 horas y publicando nuevamente el coche en el catálogo.
+
+---
+
+#### C. Validaciones y Calidad del Dato (DQ)
+Para evitar fallos operativos que impacten en la percepción de "fricción cero" del cliente, se configuran las siguientes reglas previas a las transiciones:
+
+* **Validación de Permisos (B2B):** Antes de la transición T1, el sistema valida vía API con el CRM que la empresa del usuario tiene un contrato activo y que el carné de conducir del empleado no está caducado.
+* **Validación de Calidad del Dato (Métrica de Timeliness / Actualidad):** Esta es la validación más crítica del proceso. Antes de mostrar la batería al "85%" en la pantalla de revisión, el sistema comprueba el campo ultima_sincronizacion del vehículo. 
+  **Regla:** Si timestamp_actual - ultima_sincronizacion > 5 minutos, el dato de batería se considera "obsoleto" (baja calidad del dato). 
+  **Acción:** El sistema fuerza una petición (ping) telemática al coche. Solo si el vehículo responde con un nivel de batería real superior al 20%, se permite la reserva. Esto evita que un usuario reserve un coche que en realidad está descargado.
+
+---
+
+#### D. Gestión de Excepciones Típicas
+El flujo ideal puede verse interrumpido por incidencias del entorno físico o tecnológico. El sistema contempla los siguientes flujos de compensación:
+
+* **Excepción E1: Caducidad por incomparecencia (No-Show)** **Contexto:** Un usuario realiza una reserva, el estado pasa a Reservado, pero el usuario nunca llega a desbloquear el coche. 
+  **Resolución:** Si transcurren 30 minutos sin recibir el evento EV_VIAJE_INICIO, el sistema ejecuta un proceso de cancelación automática. El estado revierte a Disponible y se aplica una penalización (o aviso) a la cuenta de la empresa cliente.
+* **Excepción E2: Fallo de cobertura en la transición T2/T3** **Contexto:** El usuario intenta abrir o cerrar el vehículo en un garaje subterráneo sin red móvil (IoT inaccesible). 
+  **Resolución:** El sistema ejecuta un mecanismo de reintento y fallback basado en Bluetooth Low Energy (BLE). La App almacena el comando en caché (comprobando un token offline renovado previamente), abre el coche por proximidad, y sincroniza los eventos (EV_VIAJE_INICIO o EV_VIAJE_FIN) en cuanto el smartphone recupera la conexión de datos.
+* **Excepción E3: Descarga anómala o pasiva de batería** **Contexto:** Un vehículo en estado Disponible sufre una caída de batería por debajo del 20% debido a temperaturas extremas o un fallo en las celdas, detectado mediante un ping rutinario. 
+  **Resolución:** El sistema intercepta el dato y fuerza una transición inmediata al estado Pendiente_Adecuacion de forma autónoma. Se genera una alerta de subsanación para que el equipo de operaciones intervenga, retirando el vehículo del catálogo de los clientes para evitar malas experiencias.
 
 ## Métricas y KPIs
 
