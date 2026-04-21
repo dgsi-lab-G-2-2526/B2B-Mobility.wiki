@@ -152,8 +152,27 @@ Evalúa la promesa de valor de disponibilidad y fricción cero para el empleado.
 * Eventos de inicio/fin: Se dispara una notificación push solicitando valoración 5 minutos después del evento "Finalizar Viaje".
 * Fuente de datos: Módulo de encuestas / Base de datos del CRM.
 * Baseline (As-Is): Estimado en 3.0 / 5 (penalizado por las colas en la recepción y burocracia).
-* Target (Objetivo To-Be): > 4.5 / 5.
+* Target (Objetivo To-Be): > 4.5 / 5
 
+## Eventos y BAM (Business Activity Monitoring)
+Para garantizar el gobierno del proceso To-Be, el sistema se ha diseñado bajo una arquitectura orientada a eventos. Esto permite la medición pasiva de los KPIs sin requerir la intervención manual de los usuarios.
 
+**Instrumentación de Eventos**
 
+Los siguientes eventos trazan el flujo de la reserva y alimentan las tablas de logs del sistema:
 
+* **EV_RES_CREADA:** Se dispara cuando el empleado confirma la solicitud de un vehículo. Alimenta el volumen de demanda.
+* **EV_VIAJE_INICIO:** Se dispara mediante la apertura telemática del vehículo vía App. Marca el inicio de la facturación y del consumo.
+* **EV_VIAJE_FIN:** Se dispara cuando el usuario bloquea el coche y finaliza su reserva. Emite un payload con la ubicación GPS y el nivel de batería restante.
+* **EV_ADECUACION_INICIO:** Se dispara cuando el operario de flota acepta la orden de trabajo para limpiar y recargar el vehículo.
+* **EV_ADECUACION_FIN:** Se dispara cuando el operario marca el coche como "apto". Cambia el estado del vehículo a "Disponible" en la plataforma.
+
+**Alerta BAM**
+
+Para ejercer un control operativo sobre la promesa de valor (vehículos listos en < 2h), se configura la siguiente alerta en el sistema:
+
+* **Nombre de la Alerta:** Brecha de SLA en Adecuación de Flota.
+* **Umbral:** Se activa si la diferencia de tiempo (timestamp) entre el evento `EV_VIAJE_FIN` y el evento `EV_ADECUACION_INICIO` supera los 90 minutos (alerta preventiva) o los 120 minutos (alerta crítica de incumplimiento).
+* **Responsable (Matriz RACI operativa):** * **Responsible (R):** Operario de Flota (encargado de ejecutar la limpieza/carga).
+  * **Accountable (A):** Gestor de Operaciones (quien responde por la métrica ante el negocio).
+* **Acción Esperada:** Tras saltar la alerta, el sistema reasigna automáticamente la tarea al operario más cercano o envía una notificación push al Gestor de Operaciones para que intervenga manualmente y evite que el vehículo quede inmovilizado.
