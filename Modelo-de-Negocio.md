@@ -48,17 +48,18 @@ Frente a las presiones identificadas, la organización plantea las siguientes in
 ## Blueprint SIA (To-Be)
 
 
-Para soportar el modelo operativo To-Be, el sistema requiere un modelo de datos robusto. Las entidades principales y su flujo son:
+Para soportar este MVP y las métricas de calidad del dato (DQ) establecidas, el modelo de datos requiere las siguientes evoluciones estructurales:
 
 * **Empresa:** Almacena los datos fiscales y contratos del cliente directo. Tiene una relación de 1 a N con *Usuario*.
 * **Usuario:** Contiene credenciales y permisos. Tiene una relación de 1 a N con *Reserva*.
-* **Vehículo:** Registra la matrícula, estado (Disponible, En Uso, En Mantenimiento) y nivel de batería. Tiene una relación de 1 a N con *Reserva* y *Telemetría*.
-* **Reserva:** Entidad transaccional que une un *Usuario* con un *Vehículo* en un rango de tiempo.
-* **Telemetría:** Almacena los registros de consumo (kWh) y geolocalización vinculados a una *Reserva*.
+* **Vehículo:** Registra la matrícula, estado (Disponible, En Uso, En Mantenimiento) y nivel de batería. Tiene una relación de 1 a N con *Reserva* y *Telemetría*. Se incorpora el atributo ultima_sincronizacion (Timestamp). Este campo es el habilitador técnico para medir la métrica de Actualidad (Timeliness) de la batería y evitar reservas fallidas.
+* **Reserva:** Entidad transaccional que une un *Usuario* con un *Vehículo* en un rango de tiempo. Pasa a ser gestionada mediante una máquina de estados controlada (incluyendo estados como Pendiente_Adecuacion y Cerrada).
+* **Telemetría:** Almacena los registros de consumo (kWh) y geolocalización vinculados a una *Reserva*. Se crea como tabla transaccional para almacenar consumo_kwh y co2_ahorrado, garantizando el almacenamiento persistente para los reportes ESG (Compliance).
 
 **Vista del modelo:** 
 
-<img width="886" height="816" alt="image" src="https://github.com/user-attachments/assets/e74a4aeb-00fa-4aa6-95f3-4ad8501d6834" />
+<img width="886" height="978" alt="image" src="https://github.com/user-attachments/assets/fae5ed2d-5534-479e-911f-1662bd81127a" />
+
 
 
 #### System of Record y Sincronización:
@@ -77,6 +78,23 @@ La arquitectura tecnológica se despliega a través de múltiples canales conect
 #### APIs Core:
 * El sistema expone una **API REST principal** que orquesta las peticiones de los canales. Además, consume una **API de hardware (IoT)** proporcionada por los fabricantes de los vehículos para ejecutar comandos remotos (abrir/cerrar) y extraer el estado de la batería.
 
-#### Integraciones con Sistemas Corporativos:
+#### Integraciones con Sistemas Corporativos y contratos tecnicos:
 * **Integración con ERP:** El SIA envía mensualmente los datos agregados de telemetría y tiempos de uso al ERP corporativo. Esto permite automatizar la facturación (OpEx) y generar los informes oficiales de ahorro de huella de carbono para el cumplimiento ESG.
 * **Integración con CRM:** Se sincroniza con el módulo de atención al cliente para gestionar incidencias. Además, automatiza el envío de encuestas de satisfacción tras el fin del viaje para alimentar el "KPI 3 de Fricción en el Acceso".
+
+* **Contrato 1: Recepción de Telemetría (IoT a Sistema)**
+* **Endpoint:** `POST /api/v1/flota/telemetria`
+* **Payload (JSON):**
+```json
+{
+  "id_vehiculo": "1234-ABC",
+  "timestamp_lectura": "2026-04-19T14:45:00Z",
+  "bateria_pct": 72,
+  "odometro_km": 12.5,
+  "coordenadas": {"lat": 39.86, "lng": -4.02}
+}
+
+* **Contrato 2: Emisión de Cargos (Sistema a ERP Cliente)**
+* **Endpoint**: POST /api/v1/b2b/liquidaciones/nuevo_cargo
+
+* **Descripción**: Al finalizar cada viaje (Evento EV_VIAJE_FIN), el SIA envía automáticamente los minutos de uso y el CO2 ahorrado al ERP del cliente para transformar el CapEx en OpEx de forma automatizada.
