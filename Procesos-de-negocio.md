@@ -74,7 +74,8 @@ Integración de hardware IoT en la flota para permitir la apertura telemática s
 
 ## Reglas del Negocio y Ciclo de Vida del Proceso
 
-#### A. Estados principales del proceso
+**A. Estados principales del proceso**
+
 El sistema opera sobre la entidad principal Vehículo, la cual transita por los siguientes estados excluyentes:
 
 * **Disponible:** El vehículo está aparcado en una zona habilitada, con un nivel de batería óptimo, limpio, y visible en el catálogo de la App para ser reservado por cualquier empleado B2B.
@@ -86,7 +87,8 @@ El sistema opera sobre la entidad principal Vehículo, la cual transita por los 
 
 ---
 
-#### B. Matriz de Transiciones
+**B. Matriz de Transiciones**
+
 Las transiciones entre los estados definidos se ejecutan únicamente cuando el sistema registra eventos específicos:
 
 * **T1 (Disponible → Reservado):** **Trigger:** El empleado pulsa "Buscar vehículos" y confirma un coche. 
@@ -102,7 +104,8 @@ Las transiciones entre los estados definidos se ejecutan únicamente cuando el s
 
 ---
 
-#### C. Validaciones y Calidad del Dato (DQ)
+**C. Validaciones y Calidad del Dato (DQ)**
+
 Para evitar fallos operativos que impacten en la percepción de "fricción cero" del cliente, se configuran las siguientes reglas previas a las transiciones:
 
 * **Validación de Permisos (B2B):** Antes de la transición T1, el sistema valida vía API con el CRM que la empresa del usuario tiene un contrato activo y que el carné de conducir del empleado no está caducado.
@@ -112,7 +115,8 @@ Para evitar fallos operativos que impacten en la percepción de "fricción cero"
 
 ---
 
-#### D. Gestión de Excepciones Típicas
+**D. Gestión de Excepciones Típicas**
+
 El flujo ideal puede verse interrumpido por incidencias del entorno físico o tecnológico. El sistema contempla los siguientes flujos de compensación:
 
 * **Excepción E1: Caducidad por incomparecencia (No-Show)** **Contexto:** Un usuario realiza una reserva, el estado pasa a Reservado, pero el usuario nunca llega a desbloquear el coche. 
