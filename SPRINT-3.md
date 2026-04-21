@@ -1,5 +1,3 @@
-# SPRINT 3: Materialización y Especificación Operable
-
 ## Objetivos y planificación del Sprint
 
 En este tercer Sprint, el equipo "B2B-Mobility" da el paso definitivo desde la planificación estratégica hacia la materialización técnica de la solución. El objetivo central es transformar el proceso optimizado (To-Be) diseñado en el Sprint anterior en una propuesta funcional y operable. Esto implica no solo el diseño visual de la experiencia de usuario (UX), sino la especificación detallada de la lógica del sistema: su arquitectura de datos, sus reglas de negocio y la instrumentación necesaria para medir el éxito en tiempo real.
