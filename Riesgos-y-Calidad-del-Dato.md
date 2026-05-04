@@ -12,6 +12,24 @@ Descripción: Al ofrecer un servicio B2B2C, monitorizamos el uso y la ubicación
 	
 Mitigación propuesta: Aplicar anonimización de datos geográficos. Una vez que el usuario notifica la finalización del servicio, los datos exactos de la ruta se disocian de su identidad. Para los informes ESG de la empresa, solo se enviarán datos agregados de kilometraje y ahorro de emisiones, nunca trayectos individuales.
 
+### Nuevo Condicionante de Compliance (API IoT)
+Durante el cierre del proyecto, el equipo ha detectado que un componente externo relevante introduce una obligación adicional de protección de datos y uso por terceros que afecta al sistema diseñado. En los proyectos reales siempre aparece una restricción nueva que cambia prioridades, por lo que a continuación se detalla la gestión de este requisito:
+
+* **1. Descripción del condicionante detectado:**
+  Se ha identificado que el servicio implicado, concretamente el proveedor de la API externa de telemetría IoT, ha modificado sus términos de licencia. Esta actualización introduce la obligación de ceder los datos de los vehículos para entrenar sus modelos de IA.
+
+* **2. Impacto sobre el sistema:**
+  Este cambio tiene un impacto directo sobre los datos, la integración y el cumplimiento normativo del sistema. Introduce un riesgo crítico de vulneración de privacidad, ya que expone la geolocalización de los empleados de las empresas clientes (B2B) a un tercero para un uso de datos no previsto inicialmente.
+
+* **3. Decisión adoptada y justificación:**
+  El equipo ha decidido adoptar la decisión de mitigar el riesgo mediante la creación de un middleware propio de anonimización. Se ha justificado este *trade-off* porque mantener el envío en crudo vulneraría la ley, y sustituir al proveedor IoT supondría un coste y esfuerzo inasumibles a corto plazo. Para compensarlo, se decide posponer el desarrollo de otras interfaces menos críticas.
+
+* **4. Cambios en backlog y trabajo futuro:**
+  Esta restricción afecta directamente al backlog obligando a realizar cambios de prioridad y añadir tareas técnicas. Se han introducido nuevas historias en el trabajo pendiente, como la auditoría del proveedor y el diseño de la ofuscación de coordenadas con prioridad máxima, posponiendo la historia de usuario del portal web B2B.
+
+* **5. Evidencias o controles necesarios:**
+  Para asegurar la viabilidad de la solución, los artefactos necesarios incluirán una evaluación de riesgo actualizada y la revisión de las cláusulas contractuales con el proveedor. Además, será necesario implementar una nueva política de uso visible en el prototipo para garantizar el consentimiento del usuario.
+
 ## Calidad del Dato (DQ)
 Para esta parte tenemos que identificar un dato critico, para el cual hemos elegido el estado de la batería, ya que impacta directamente en nuestra promesa de valor.
 * **Dato Crítico:** Nivel de carga de la batería del vehículo (Telemetría).
