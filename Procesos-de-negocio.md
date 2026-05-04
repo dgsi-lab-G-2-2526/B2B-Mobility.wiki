@@ -177,6 +177,39 @@ Para ejercer un control operativo sobre la promesa de valor (vehículos listos e
   * **Accountable (A):** Gestor de Operaciones (quien responde por la métrica ante el negocio).
 * **Acción Esperada:** Tras saltar la alerta, el sistema reasigna automáticamente la tarea al operario más cercano o envía una notificación push al Gestor de Operaciones para que intervenga manualmente y evite que el vehículo quede inmovilizado.
 
+### Marco de Operación y Control GRC
+Para garantizar que el modelo de negocio es gobernable a escala, se ha diseñado un marco de operación y control (GRC-lite) sustentado en la arquitectura orientada a eventos definida en el Sprint 3.
+
+#### Monitorización basada en alertas
+El sistema de supervisión se basa en dos alertas operativas críticas que protegen la promesa de valor al cliente:
+
+* **Alerta 1: Brecha de SLA en Adecuación de Flota (KPI Operativo)**
+  * **Umbral:** Se activa si la diferencia de tiempo entre el evento de fin de viaje y el inicio de la adecuación supera los 90 minutos (preventiva) o los 120 minutos (crítica).
+  * **Responsable (RACI):** El Operario de Flota es el *Responsible* (ejecutor) y el Gestor de Operaciones es el *Accountable* (responsable ante negocio).
+  * **Acción Esperada:** Reasignación automática de la orden de trabajo al operario libre más cercano o notificación push al Gestor para intervención manual.
+
+* **Alerta 2: Fricción por Calidad del Dato Obsoleto (Métrica DQ)**
+  * **Umbral:** Se activa en el momento de la pre-reserva si el campo de "última sincronización" de la batería del vehículo tiene una antigüedad superior a 5 minutos.
+  * **Responsable (RACI):** El Sistema SIA (automatizado) es el *Responsible* y el equipo de IT Ops es el *Accountable*.
+  * **Acción Esperada:** El sistema fuerza un ping telemático (IoT) al vehículo. Si no hay respuesta o la batería real es inferior al 20%, bloquea la reserva y retira el coche del catálogo.
+
+#### Evidencias auditables
+Para garantizar la transparencia ante las empresas cliente (B2B) y los auditores de cumplimiento ESG, el sistema genera dos tipos de evidencias inmutables:
+
+* **Log Transaccional de Telemetría:** Registro auditable que vincula de forma unívoca el ID del viaje, los kilómetros recorridos y los kWh consumidos, siendo la única fuente de verdad para la facturación OpEx.
+* **Log de Excepciones y Trazabilidad:** Registro de los eventos de apertura offline (Bluetooth) y de los bloqueos generados por baja calidad del dato (DQ), permitiendo auditar por qué un usuario no pudo acceder al servicio.
+
+#### Cuadro de mando de control mínimo
+
+| Riesgo de Negocio | Control Mitigante | Evidencia Auditable | Accountable (Responsable) |
+| :--- | :--- | :--- | :--- |
+| **Vehículo no disponible para el siguiente cliente** | Alerta BAM de SLA de Adecuación (< 2h) | Timestamp en tabla de eventos | Gestor de Operaciones |
+| **Reserva de un coche sin autonomía real** | Regla de Calidad del Dato (Timeliness 5 min) | Log de peticiones API IoT fallidas | IT Ops / Data Steward |
+| **Pérdida de datos para reporte ESG y facturación** | Sincronización obligatoria al cierre de seguros | Tabla relacional de telemetría consolidada | Financiero / Compliance |
+
+#### Continuidad técnica
+Este modelo de gobierno aprovecha nativamente los artefactos construidos en los Sprints anteriores. Las alertas se alimentan de los eventos del sistema (`EV_VIAJE_FIN`, `EV_ADECUACION_INICIO`) definidos en la máquina de estados, y las reglas de validación de batería leen directamente el atributo de "última sincronización" introducido en el modelo Entidad-Relación del Sprint 3.
+
 ## Impacto esperado y Trade-offs
 
 * **Mecanismos de Mejora sobre los KPIs (Target)**
